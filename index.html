@@ -14,6 +14,10 @@
 :root{--bg:#fff;--side:#d4d4d4;--main:#fff;--bar:#d4d4d4;--ink:#111;--mute:#6b6b6b;--line:#e4e4e4;--chip:#d9d9d9;--hover:#f2f2f2;--focus:#111;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d0d0d;--side:#1c1c1c;--main:#141414;--bar:#1c1c1c;--ink:#f2f2f2;--mute:#9a9a9a;--line:#2a2a2a;--chip:#2a2a2a;--hover:#1f1f1f;--focus:#fff}}
 :root[data-theme=dark]{--bg:#0d0d0d;--side:#1c1c1c;--main:#141414;--bar:#1c1c1c;--ink:#f2f2f2;--mute:#9a9a9a;--line:#2a2a2a;--chip:#2a2a2a;--hover:#1f1f1f;--focus:#fff}
+:root[data-theme=olive]{--bg:#f4f3e9;--side:#dedfca;--main:#fbfaf3;--bar:#e5e4d3;--ink:#343a25;--mute:#74795e;--line:#d5d5bf;--chip:#e4e5d2;--hover:#eeeedf;--focus:#657044}
+:root[data-theme=sky]{--bg:#eef7fc;--side:#d5eaf5;--main:#fbfdff;--bar:#dceef8;--ink:#23445a;--mute:#668397;--line:#d2e5ef;--chip:#deeff8;--hover:#edf7fc;--focus:#4389b2}
+:root[data-theme=purple]{--bg:#f5eff8;--side:#e5d9ec;--main:#fdfaff;--bar:#ebdff1;--ink:#493452;--mute:#856f91;--line:#e4d8e9;--chip:#eee4f2;--hover:#f7f0fa;--focus:#9163a4}
+:root[data-theme=beige]{--bg:#f7f1e9;--side:#e8ddd0;--main:#fffdfa;--bar:#eee3d7;--ink:#514237;--mute:#897969;--line:#e6d9ca;--chip:#eee3d7;--hover:#f8f0e8;--focus:#9a795d}
 *,*::before,*::after{box-sizing:inherit}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font-family:Vazirmatn,system-ui,Tahoma,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);display:flex;align-items:center;justify-content:center}
@@ -36,6 +40,8 @@ main{grid-row:1;overflow:auto;padding:22px 30px;min-width:0}
 .top .sp{flex:1}
 .ib{width:34px;height:34px;border-radius:50%;font-size:17px}
 .ib:hover{background:var(--hover)}
+#menuToggle{width:34px;height:34px;border-radius:50%;background:var(--chip)}#langSelect{font:inherit;border:0;border-radius:18px;padding:8px 12px;background:var(--chip);color:var(--ink)}
+.app.menu-collapsed{grid-template-columns:68px 1fr}.app.menu-collapsed aside{padding-inline:12px}.app.menu-collapsed .logo{justify-content:center}.app.menu-collapsed .logo span,.app.menu-collapsed nav .nav-label,.app.menu-collapsed nav h3{display:none}.app.menu-collapsed nav button{justify-content:center;padding:10px 0}
 .add{background:var(--ink);color:var(--main);border-radius:18px;padding:8px 16px;font-size:13px;gap:6px}
 #view{transition:opacity .22s,transform .22s}
 #view.out{opacity:0;transform:translateY(8px)}
@@ -48,10 +54,10 @@ main{grid-row:1;overflow:auto;padding:22px 30px;min-width:0}
 .strip .cover:hover{opacity:1}
 h2{font-size:17px;margin:0 0 10px}
 .row{display:grid;grid-template-columns:var(--c);align-items:center;gap:10px;padding:9px 8px;border-radius:8px;font-size:14px;width:100%;text-align:start;transition:background .15s}
-.row:hover{background:var(--hover)}
+.row:hover{background:var(--hover)}.row-actions{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:5px;padding:4px 6px;border-radius:18px;background:var(--chip);opacity:0;pointer-events:none;transition:opacity .15s}.row{position:relative}.row:hover .row-actions,.row:focus-visible .row-actions{opacity:1;pointer-events:auto}.row-actions>span{width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer;color:var(--ink)}.row-actions>span:hover{background:var(--hover)}.row-actions svg{width:15px;height:15px}.row-actions .liked{color:#d33}.row-actions .liked svg{fill:currentColor}@media(max-width:760px){.row-actions{opacity:1;pointer-events:auto;gap:1px}.row-actions>span{width:23px;height:23px}}
 .row b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row span{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row.on b{text-decoration:underline;text-underline-offset:4px}
+.row.on{background:linear-gradient(110deg,var(--chip) 0%,color-mix(in srgb,var(--focus) 14%,var(--chip)) 48%,var(--chip) 100%);background-size:220% 100%;animation:playingFlow 4.2s ease-in-out infinite;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--focus) 18%,transparent)}.row.on b{text-decoration:none}@keyframes playingFlow{0%,100%{background-position:100% 0;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--focus) 10%,transparent)}50%{background-position:0 0;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--focus) 26%,transparent)}}@media(prefers-reduced-motion:reduce){.row.on{animation:none;background-position:center}}
 .row .pl{font-size:20px}
 .groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:16px}
 .g{text-align:start;display:block;border-radius:8px;transition:transform .2s}
@@ -60,17 +66,17 @@ h2{font-size:17px;margin:0 0 10px}
 .g b{display:block;margin-top:8px;font-size:14px}.g small{color:var(--mute)}
 .empty{border:2px dashed var(--line);border-radius:12px;padding:40px 20px;text-align:center;color:var(--mute);line-height:2}
 .empty b{color:var(--ink);display:block;font-size:16px}
-footer{grid-column:1/-1;background:var(--bar);display:grid;grid-template-columns:1fr 1.4fr 1fr;align-items:center;gap:16px;padding:0 24px}
-.np{display:flex;align-items:center;gap:12px;min-width:0}
+footer{box-shadow:0 -8px 24px #00000018;position:relative;z-index:2;grid-column:1/-1;background:var(--bar);display:grid;direction:ltr;grid-template-columns:minmax(0,1fr) minmax(260px,1.4fr) minmax(180px,1fr);grid-template-areas:"now control volume";align-items:center;gap:16px;padding:0 24px}.np{grid-area:now}.ctl{grid-area:control}.vol{grid-area:volume}
+.np{display:flex;align-items:center;gap:12px;min-width:0;direction:ltr}.np>div[style]{text-align:start}
 .np .cover{width:52px;height:52px;font-size:20px;border-radius:3px}
-.np .ib{flex:none}.np .ib:first-of-type{margin-inline-start:auto}.np b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.np small{color:var(--mute)}
+.np b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.np small{color:var(--mute)}
 .ctl{display:flex;flex-direction:column;align-items:center;gap:6px}
 .btns{display:flex;gap:14px;align-items:center;font-size:18px}
 .btns .big{font-size:26px}
 .btns .on{color:var(--ink);background:var(--chip);border-radius:50%}
 .btns button{width:30px;height:30px;border-radius:50%}
 .bar{display:flex;align-items:center;gap:8px;width:100%;font-size:11px;color:var(--mute);direction:ltr}
-.vol{display:flex;align-items:center;gap:10px;justify-content:flex-end;font-size:17px}
+.vol{display:flex;flex-direction:row-reverse;align-items:center;gap:8px;justify-content:flex-start;font-size:17px;min-width:0}.vol-actions{display:flex;align-items:center;gap:2px;flex:none}.vol-actions .ib{width:30px;height:30px;flex:none}.vol>svg{flex:none}
 input[type=range]{-webkit-appearance:none;appearance:none;height:4px;border-radius:2px;background:linear-gradient(to right,var(--ink) var(--p,0%),#8886 var(--p,0%));flex:1;min-width:0;cursor:pointer;direction:ltr}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--ink)}
 input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:var(--ink)}
@@ -78,13 +84,13 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radiu
 #toast{position:fixed;inset-inline:0;bottom:100px;margin:auto;width:max-content;max-width:90%;background:var(--ink);color:var(--main);padding:9px 16px;border-radius:20px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s}
 #toast.show{opacity:1}
 @media(max-width:760px){
-.app{grid-template-columns:1fr;grid-template-rows:auto 1fr 150px;height:100%}
+.app{grid-template-columns:1fr;grid-template-rows:auto 1fr 184px;height:100%}
 aside{grid-row:1;padding:10px 12px;display:flex;align-items:center;gap:6px;overflow-x:auto}
 .logo{margin:0 6px 0 0}.logo span{display:none}
 nav{display:flex;gap:4px}nav h3{display:none}nav button{width:auto;white-space:nowrap;margin:0;padding:6px 10px}
 main{grid-row:2;padding:16px}
-footer{grid-row:3;grid-template-columns:1fr;gap:4px;padding:8px 16px}.vol{display:none}
-.cw{display:none}.strip{display:none}
+footer{grid-row:3;grid-template-columns:1fr;grid-template-rows:auto auto auto;grid-template-areas:"now" "control" "volume";gap:5px;padding:7px 16px}.vol{display:flex;justify-content:flex-start;max-width:360px;width:100%;margin-inline:auto;font-size:15px}.vol input{max-width:none}.vol-actions .ib{width:28px;height:28px}.np{min-height:42px}.np .cover{width:38px;height:38px}.np .ib{width:28px;height:28px}.ctl{gap:3px}.btns{gap:12px}.btns button{width:28px;height:28px}.bar{max-width:520px}
+.cw{display:flex;align-items:center;justify-content:center;position:relative;flex:none}.cw .eq{display:none}.strip{display:none}
 .items.list .ar,.items.compact .ar{display:none}.items.list{--c:44px 1fr 50px 30px}.items.compact{--c:1fr 50px 30px}.items.selm.list{--c:26px 44px 1fr 50px 30px}.items.selm.compact{--c:26px 1fr 50px 30px}
 }
 
@@ -133,6 +139,7 @@ dialog input{flex-basis:100%;width:100%;padding:9px 12px;margin-bottom:14px;bord
   </aside>
   <main>
     <div class="top">
+      <button class="ib" id="menuToggle" aria-label="Toggle menu" title="Toggle menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
       <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="گەڕان…" aria-label="گەڕان"></label>
       <span class="sp"></span>
       <button class="add" id="addBtn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span id="addT">زیادکردنی گۆرانی</span></button>
@@ -142,18 +149,18 @@ dialog input{flex-basis:100%;width:100%;padding:9px 12px;margin-bottom:14px;bord
     <div id="view"></div>
   </main>
   <footer>
-    <div class="np"><div class="cw" id="cw"><div class="cover" id="npc">♪</div><i class="eq"><s></s><s></s><s></s></i></div><div style="min-width:0"><b id="npt">هیچ گۆرانییەک نییە</b><small id="npa"></small></div><button class="ib" id="addpl"></button><button class="ib" id="like" aria-label="دڵخواز"></button><button class="ib" id="del" aria-label="سڕینەوە"></button></div>
+    <div class="np"><div class="cw" id="cw"><div class="cover" id="npc">♪</div><i class="eq"><s></s><s></s><s></s></i></div><div style="min-width:0" dir="auto"><b id="npt">هیچ گۆرانییەک نییە</b><small id="npa"></small></div></div>
     <div class="ctl">
       <div class="btns">
         <button id="shuf" aria-label="تێکەڵ"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
-        <button id="prev" aria-label="پێشوو"><svg viewBox="0 0 24 24"><path d="M19 20 9 12l10-8zM5 19V5"/></svg></button>
+        <button id="prev" aria-label="پێشوو"><svg viewBox="0 0 24 24"><path d="m15 4-10 8 10 8zM19 5v14"/></svg></button>
         <button id="play" class="big" aria-label="لێدان"></button>
-        <button id="next" aria-label="دواتر"><svg viewBox="0 0 24 24"><path d="m5 4 10 8-10 8zM19 5v14"/></svg></button>
+        <button id="next" aria-label="دواتر"><svg viewBox="0 0 24 24"><path d="m9 4 10 8-10 8zM5 5v14"/></svg></button>
         <button id="rep" aria-label="دووبارە"><svg viewBox="0 0 24 24"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg></button>
       </div>
       <div class="bar"><span id="cur">0:00</span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="شوێنی گۆرانی"><span id="dur">0:00</span></div>
     </div>
-    <div class="vol"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><input type="range" id="vol" min="0" max="100" value="80" aria-label="دەنگ"></div>
+    <div class="vol"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><div class="vol-actions"><button class="ib" id="addpl" aria-label="Add to playlist"></button><button class="ib" id="like" aria-label="Like"></button><button class="ib" id="del" aria-label="Delete"></button></div><input type="range" id="vol" min="0" max="100" value="80" aria-label="دەنگ"></div>
   </footer>
 </div>
 <dialog id="dlg"><form method="dialog"><p id="dm"></p><input id="di" hidden><button value="y" id="dy">OK</button><button value="n" id="dn"></button></form></dialog>
@@ -174,11 +181,13 @@ noDup:['دووبارە نەدۆزرایەوە','مورد تکراری نیست',
 v_list:['لیست','لیست','List'],v_compact:['چڕ','فشرده','Compact'],v_grid:['تۆڕ','شبکه‌ای','Grid'],v_large:['گەورە','بزرگ','Large'],language:['زمان','زبان','Language'],theme:['ڕووکار','تم','Theme'],tAuto:['خۆکار','خودکار','Auto'],tLight:['ڕووناک','روشن','Light'],tDark:['تاریک','تاریک','Dark'],defView:['شێوەی پیشاندانی لیست','نحوه نمایش لیست','List layout'],
 conv:['براوزەر ئەم فۆرماتە ناخوێنێتەوە — گۆڕین بە ffmpeg…','مرورگر این فرمت را پخش نمی‌کند — تبدیل با ffmpeg…','Browser can\'t play this format — converting with ffmpeg…'],ffErr:['ffmpeg لەم شوێنەدا کار ناکات','ffmpeg در اینجا کار نمی‌کند','ffmpeg is unavailable here'],
 rep0:['دووبارەکردنەوە کوژاوەیە','تکرار خاموش','Repeat off'],rep1:['هەموو لیستەکە دووبارە دەبێتەوە','تکرار همه','Repeat all'],rep2:['ئەم گۆرانییە دووبارە دەبێتەوە','تکرار این آهنگ','Repeat one']};
-let lang=LS.get('deng-lang')||'ckb';if(!{ckb:1,fa:1,en:1}[lang])lang='ckb';
+let lang=LS.get('deng-lang')||'ckb';if(!{ckb:1,fa:1,en:1,ar:1,fr:1,tr:1}[lang])lang='ckb';
 Object.assign(I,{about:['دەربارە','درباره','About'],aboutDesc:['موزیک پلەیەرێکی سووک و بێ سێرڤەر کە لەناو براوزەردا کار دەکات.','پخش‌کننده موسیقی سبک و بدون سرور که داخل مرورگر کار می‌کند.','A lightweight, serverless music player that runs in your browser.'],license:['مۆڵەت','مجوز','License'],licenseV:['MIT — سەرچاوە-کراوە','MIT — متن‌باز (Open Source)','MIT — Open Source'],designedBy:['دیزاین کراوە لەلایەن','طراحی‌شده توسط','Designed by'],kl:['کورد لینوکس','کورد لینوکس','Kurd Linux'],website:['ماڵپەڕ','وب‌سایت','Website'],github:['گیتهاب','گیت‌هاب','GitHub'],version:['وەشان','نسخه','Version']});
 Object.assign(I,{newPl:['لیستی نوێ','لیست جدید','New playlist'],plName:['ناوی لیست','نام لیست','Playlist name'],addToPl:['زیادکردن بۆ لیست','افزودن به لیست','Add to playlist'],plAdded:['زیادکرا بۆ لیست','به لیست اضافه شد','Added to playlist'],plEmpty:['ئەم لیستە بەتاڵە. لە «دیاریکردن»ەوە گۆرانی زیاد بکە.','این لیست خالی است. از «انتخاب» آهنگ اضافه کنید.','This playlist is empty. Use “Select” to add songs.'],rename:['گۆڕینی ناو','تغییر نام','Rename'],delPl:['سڕینەوەی لیست','حذف لیست','Delete playlist'],delPlQ:['لیستەکە دەسڕێتەوە، گۆرانییەکان لە کتێبخانە دەمێننەوە.','لیست حذف می‌شود، آهنگ‌ها در کتابخانه می‌مانند.','The playlist will be deleted; songs stay in your library.'],rmPl:['لابردن لە لیست','حذف از لیست','Remove from list'],
 eq:['ئیکوالایزەر','اکولایزر','Equalizer'],eq_flat:['ئاسایی','تخت','Flat'],eq_bass:['بەیس','بیس','Bass'],eq_treble:['تریبڵ','تیز','Treble'],eq_vocal:['دەنگ','وکال','Vocal'],eq_rock:['ڕۆک','راک','Rock'],eq_pop:['پۆپ','پاپ','Pop'],eq_classic:['کلاسیک','کلاسیک','Classical'],play:['لێدان و گواستنەوە','پخش و انتقال','Playback'],gOff:['ئاسایی','عادی','Normal'],gGapless:['بێ بۆشایی','بدون فاصله','Gapless'],sec:['چرکە','ثانیه','s']});
-const L=k=>(I[k]||[k,k,k])[{ckb:0,fa:1,en:2}[lang]];
+const EXTRA={ar:{home:'الرئيسية',browse:'استكشاف',library:'مكتبتك',artists:'الفنانون',lists:'قوائم التشغيل',liked:'المفضلة',recent:'استمع إليها مؤخراً',settings:'الإعدادات',about:'حول',search:'بحث…',add:'إضافة أغانٍ',language:'اللغة',theme:'المظهر',select:'تحديد',cancel:'إلغاء',songs:'أغانٍ',unknown:'غير معروف',play:'التشغيل',defView:'تخطيط القائمة'},fr:{home:'Accueil',browse:'Explorer',library:'Votre bibliothèque',artists:'Artistes',lists:'Playlists',liked:'Favoris',recent:'Écoutés récemment',settings:'Paramètres',about:'À propos',search:'Rechercher…',add:'Ajouter des morceaux',language:'Langue',theme:'Thème',select:'Sélectionner',cancel:'Annuler',songs:'titres',unknown:'Inconnu',play:'Lecture',defView:'Disposition de la liste'},tr:{home:'Ana sayfa',browse:'Göz at',library:'Kitaplığın',artists:'Sanatçılar',lists:'Çalma listeleri',liked:'Beğenilenler',recent:'Son çalınanlar',settings:'Ayarlar',about:'Hakkında',search:'Ara…',add:'Şarkı ekle',language:'Dil',theme:'Tema',select:'Seç',cancel:'İptal',songs:'şarkı',unknown:'Bilinmiyor',play:'Oynatma',defView:'Liste düzeni'}};
+const LANG_INDEX={ckb:0,fa:1,en:2,ar:2,fr:2,tr:2};
+const L=k=>{const translated=EXTRA[lang]?.[k];if(translated)return translated;const values=I[k];if(!Array.isArray(values))return k;return values[LANG_INDEX[lang]??0]??values[0]??k};
 const NAV=[['home','home','home'],['browse','browse','browse'],['_','library'],['artists','artists','art'],['lists','lists','pl'],['liked','liked','heart'],['recent','recent','clock'],['settings','settings','gear'],['about','about','info']];
 let T=[],cur=-1,queue=[],view={n:'home'},shuf=false,rep=0,batch=0,ff=null,ffBusy=false;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -189,7 +198,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');cl
 
 /* navigation with soft transitions */
 function go(v){view=v;selMode=false;sel.clear();const el=$('#view');el.classList.add('out');setTimeout(()=>{render();el.classList.remove('out');$('main').scrollTo({top:0})},200)}
-function drawNav(){$('#nav').innerHTML=NAV.map(([k,l,i])=>k==='_'?`<h3>${L(l)}</h3>`:`<button data-k="${k}" ${view.n===k||view.root===k?'aria-current="page"':''}>${ic(i)}${L(l)}</button>`).join('');
+function drawNav(){$('#nav').innerHTML=NAV.map(([k,l,i])=>k==='_'?`<h3>${L(l)}</h3>`:`<button data-k="${k}" ${view.n===k||view.root===k?'aria-current="page"':''}>${ic(i)}<span class="nav-label">${L(l)}</span></button>`).join('');
  document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go({n:b.dataset.k}))}
 let sel=new Set(),selMode=false,vm=LS.get('deng-vm')||'list';
 const VM=['list','compact','grid','large'];let PL=[];try{PL=JSON.parse(LS.get('deng-pl')||'[]')}catch(e){}
@@ -205,7 +214,7 @@ async function addToPl(ids){const v=await pick();if(!v||v==='cancel')return;let 
  if(p)toast(L('plAdded')+': '+p.name);if(view.n==='lists'||view.n==='group')softRefresh()}
 const plGrid=()=>`<div class="hd"><h2>${L('lists')}</h2></div><div class="groups"><button class="g" data-new="1"><div class="cover plus">+</div><b>${L('newPl')}</b></button>${PL.map(p=>{const ts=p.ids.map(i=>T.find(t=>t.id===i)).filter(Boolean),c=ts.find(x=>x.cu);return `<button class="g" data-p="${p.id}"><div class="cover" style="${c?art(c):bg(p.name)}">${c?'':'♪'}</div><b>${esc(p.name)}</b><small>${ts.length} ${L('songs')}</small></button>`}).join('')}</div>`;
 
-function rowHtml(t){return `<button class="row ${t.id===(T[cur]||{}).id?'on':''} ${sel.has(t.id)?'sd':''}" data-id="${t.id}"><i class="ck">${sel.has(t.id)?ic('check'):''}</i><span class="th" style="${art(t)}">${t.cu?'':'♪'}</span><b>${esc(t.title)}</b><span class="ar">${esc(nm(t.artist))}</span><span class="du">${fmt(t.dur)}</span><span class="pl">${ic('pcirc')}</span></button>`}
+function rowHtml(t){return `<button class="row ${t.id===(T[cur]||{}).id?'on':''} ${sel.has(t.id)?'sd':''}" data-id="${t.id}"><i class="ck">${sel.has(t.id)?ic('check'):''}</i><span class="th" style="${art(t)}">${t.cu?'':'♪'}</span><b>${esc(t.title)}</b><span class="ar">${esc(nm(t.artist))}</span><span class="du">${fmt(t.dur)}</span><span class="pl">${ic('pcirc')}</span><span class="row-actions"><span role="button" tabindex="0" data-track-action="add" title="${L('addToPl')}">${ic('plus')}</span><span role="button" tabindex="0" data-track-action="like" title="${L('liked')}" class="${t.liked?'liked':''}">${ic('heart')}</span><span role="button" tabindex="0" data-track-action="delete" title="${L('delSel')}">${ic('trash')}</span></span></button>`}
 function listHtml(a){return `<div class="items ${vm} ${selMode?'selm':''}">${a.map(rowHtml).join('')}</div>`}
 function emptyHtml(){return `<div class="empty"><b>${L('emptyT')}</b>${L('emptyD')}<br>MP3، FLAC، WAV، OGG، OPUS، M4A، WMA، APE…</div>`}
 function groupsHtml(map,kind){return `<div class="groups">${[...map].map(([k,a])=>{const c=a.find(x=>x.cu);return `<button class="g" data-g="${esc(k)}" data-kind="${kind}"><div class="cover" style="${c?art(c):bg(k)}">${c?'':'♪'}</div><b>${esc(k)}</b><small>${a.length} ${L('songs')}</small></button>`}).join('')}</div>`}
@@ -216,9 +225,9 @@ function tools(){
 const hd=t=>`<div class="hd"><h2>${esc(t)}</h2>${tools()}</div>`;
 function settingsHtml(){
  const seg=(arr,c,k)=>`<div class="seg">${arr.map(([v,l])=>`<button aria-pressed="${c===v}" data-s="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
- return `<h2>${L('settings')}</h2><div class="set"><h3>${L('language')}</h3>${seg([['ckb','کوردی سۆرانی'],['fa','فارسی'],['en','English']],lang,'lang')}<h3>${L('theme')}</h3>${seg([['auto',L('tAuto')],['light',L('tLight')],['dark',L('tDark')]],LS.get('deng-theme')||'auto','theme')}<h3>${L('defView')}</h3>${seg(VM.map(v=>[v,L('v_'+v)]),vm,'vm')}<h3>${L('play')}</h3>${seg([['off',L('gOff')],['0',L('gGapless')],...[3,6,9].map(n=>[''+n,n+' '+L('sec')])],CF,'cf')}<h3>${L('eq')}</h3>${seg(Object.keys(PRE).map(k=>[k,L('eq_'+k)]),eqName(),'eqp')}<div class="eqs">${FR.map((f,i)=>`<label><b>${EQ[i]}</b><span class="rw"><input type="range" min="-12" max="12" step="1" value="${EQ[i]}" data-eq="${i}" aria-label="${f} Hz"></span><small>${f>=1000?f/1000+'k':f}</small></label>`).join('')}</div></div>`}
+ return `<h2>${L('settings')}</h2><div class="set"><h3>${L('language')}</h3><select id="langSelect" aria-label="Language"><option value="ckb">کوردی سۆرانی</option><option value="fa">فارسی</option><option value="en">English</option><option value="ar">العربية</option><option value="fr">Français</option><option value="tr">Türkçe</option></select><h3>${L('theme')}</h3>${seg([['auto',L('tAuto')],['light',L('tLight')],['dark',L('tDark')],['olive','زیتونی'],['sky','آبی آسمانی'],['purple','ارغوانی'],['beige','قهوه‌ای کمرنگ']],LS.get('deng-theme')||'auto','theme')}<h3>${L('defView')}</h3>${seg(VM.map(v=>[v,L('v_'+v)]),vm,'vm')}<h3>${L('play')}</h3>${seg([['off',L('gOff')],['0',L('gGapless')],...[3,6,9].map(n=>[''+n,n+' '+L('sec')])],CF,'cf')}<h3>${L('eq')}</h3>${seg(Object.keys(PRE).map(k=>[k,L('eq_'+k)]),eqName(),'eqp')}<div class="eqs">${FR.map((f,i)=>`<label><b>${EQ[i]}</b><span class="rw"><input type="range" min="-12" max="12" step="1" value="${EQ[i]}" data-eq="${i}" aria-label="${f} Hz"></span><small>${f>=1000?f/1000+'k':f}</small></label>`).join('')}</div></div>`}
 const aboutHtml=()=>`<div class="about"><img src="icons/icon.png" alt="" width="120" height="120"><h1>جریوە</h1><p>${L('aboutDesc')}</p>
-<div class="ab"><span>${L('version')}</span><b dir="ltr">1.0</b></div>
+<div class="ab"><span>${L('version')}</span><b dir="ltr">2.3</b></div>
 <div class="ab"><span>${L('license')}</span><b>${L('licenseV')}</b></div>
 <div class="ab"><span>${L('designedBy')}</span><b>${L('kl')}</b></div>
 <div class="ab"><span>${L('website')}</span><a dir="ltr" href="https://linux.krd" target="_blank" rel="noopener">linux.krd</a></div>
@@ -244,7 +253,11 @@ function render(){
  }
  if(n==='home'||n==='artists'||n==='lists')queue=T.map(t=>t.id);
  $('#view').innerHTML=h;
+ // Keep the language selector synchronized with the saved language after every render.
+ // Otherwise a newly rendered select defaults to its first option (Sorani), even when the app is still Persian.
+ const languageSelect=$('#langSelect');if(languageSelect)languageSelect.value=lang;
  document.querySelectorAll('#view .row,#view button[data-id]').forEach(b=>b.onclick=()=>selMode&&b.classList.contains('row')?tog(+b.dataset.id):playId(+b.dataset.id));
+ document.querySelectorAll('#view [data-track-action]').forEach(a=>{const run=async e=>{e.preventDefault();e.stopPropagation();const row=a.closest('[data-id]'),id=+row.dataset.id,t=T.find(x=>x.id===id);if(!t)return;const action=a.dataset.trackAction;if(action==='add'){await addToPl([id]);return}if(action==='like'){t.liked=!t.liked;save(t);a.classList.toggle('liked',t.liked);a.innerHTML=ic('heart');if(t.liked)a.querySelector('svg').style.fill='currentColor';toast(t.liked?L('likeOn'):L('likeOff'));if(view.n==='liked'&&!t.liked)softRefresh();return}if(action==='delete'&&await ask('«'+t.title+'» '+L('confirmDel'))){removeTracks([id]);softRefresh()}};a.addEventListener('click',run);a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){run(e)}})});
  document.querySelectorAll('#view .g').forEach(b=>b.onclick=()=>go({n:'group',k:b.dataset.g,kind:b.dataset.kind,root:b.dataset.kind==='a'?'artists':'lists'}));
  document.querySelectorAll('#view [data-p]').forEach(b=>b.onclick=()=>go({n:'group',kind:'p',k:b.dataset.p,root:'lists'}));
  document.querySelectorAll('#view [data-new]').forEach(b=>b.onclick=async()=>{const p=await createPl([]);if(p)go({n:'group',kind:'p',k:p.id,root:'lists'})});
@@ -279,8 +292,8 @@ async function act(a){
  else if(a==='delpl'){if(await ask(L('delPlQ'))){PL=PL.filter(x=>x.id!==view.k);savePL();view={n:'lists'}}}
  else if(a==='del'){if(!sel.size||!await ask(sel.size+' — '+L('confirmDel')))return;const n=sel.size;removeTracks([...sel]);selMode=false;toast(n+' '+L('removed'))}
  softRefresh()}
-function applyTheme(v){const r=document.documentElement;v==='auto'?delete r.dataset.theme:r.dataset.theme=v;LS.set('deng-theme',v)}
-function applyLang(){const r=document.documentElement;r.lang=lang;r.dir=lang==='en'?'ltr':'rtl';
+function applyTheme(v){const r=document.documentElement;if(v==='auto'||v==='light')delete r.dataset.theme;else r.dataset.theme=v;LS.set('deng-theme',v)}
+function applyLang(){const r=document.documentElement;r.lang=lang;r.dir=['en','fr','tr'].includes(lang)?'ltr':'rtl';r.setAttribute('data-lang',lang);const ls=$('#langSelect');if(ls)ls.value=lang;
  $('#q').placeholder=L('search');$('#q').setAttribute('aria-label',L('search'));$('#addT').textContent=L('add');
  $('#theme').setAttribute('aria-label',L('theme'));$('#like').setAttribute('aria-label',L('liked'));$('#del').setAttribute('aria-label',L('delSel'));
  $('#dn').textContent=L('cancel');if(cur<0)$('#npt').textContent=L('nosong');if(cur>=0)showNow()}
@@ -432,6 +445,9 @@ au.onerror=async()=>{
 
 /* misc */
 $('#q').oninput=()=>{if(['home','artists','lists','settings','about'].includes(view.n))view.n='browse';render()};
+$('#menuToggle').onclick=()=>{$('.app').classList.toggle('menu-collapsed');LS.set('deng-menu-collapsed',$('.app').classList.contains('menu-collapsed')?'1':'0')};
+if(LS.get('deng-menu-collapsed')==='1')$('.app').classList.add('menu-collapsed');
+document.addEventListener('change',e=>{if(e.target.id==='langSelect'){const chosen=e.target.value;lang=({ckb:'ckb',fa:'fa',en:'en',ar:'ar',fr:'fr',tr:'tr'})[chosen]||'ckb';LS.set('deng-lang',lang);applyLang();softRefresh()}});
 $('#theme').onclick=()=>{const d=matchMedia('(prefers-color-scheme:dark)').matches,now=document.documentElement.dataset.theme||(d?'dark':'light');applyTheme(now==='dark'?'light':'dark');if(view.n==='settings')softRefresh()};
 I.offlineReady=['ئێستا بێ ئینتەرنێتیش کار دەکات','اکنون بدون اینترنت هم کار می‌کند','Ready to work offline'];
 if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{if(!LS.get('deng-offline')){LS.set('deng-offline','1');toast(L('offlineReady'))}}).catch(()=>{});
